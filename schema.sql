@@ -47,3 +47,40 @@ INSERT INTO ingredients (name, unit, unit_price) VALUES
 ('Baking Powder', 'g', 0.1),
 ('Strawberry', 'kg', 6),
 ('Blueberry', 'kg', 7);
+
+ALTER TABLE ingredients MODIFY unit VARCHAR(10) NOT NULL;
+UPDATE ingredients SET unit='g' WHERE name IN ('Flour','Sugar','Butter','Chocolate','Yeast','Salt','Baking Powder','Strawberry','Blueberry');
+UPDATE ingredients SET unit='ml' WHERE name IN ('Milk','Vanilla Extract');
+ALTER TABLE ingredients MODIFY unit_price DECIMAL(8,4) NOT NULL;
+
+UPDATE ingredients SET unit_price = 0.005 WHERE name='Flour';
+UPDATE ingredients SET unit_price = 0.004 WHERE name='Sugar';
+UPDATE ingredients SET unit_price = 0.008 WHERE name='Butter';
+UPDATE ingredients SET unit_price = 0.01  WHERE name='Chocolate';
+UPDATE ingredients SET unit_price = 0.006 WHERE name='Strawberry';
+UPDATE ingredients SET unit_price = 0.007 WHERE name='Blueberry';
+
+UPDATE ingredients SET unit_price = 0.003 WHERE name='Milk';
+
+UPDATE ingredients SET unit_price = 0.2  WHERE name='Yeast';
+UPDATE ingredients SET unit_price = 0.05 WHERE name='Salt';
+UPDATE ingredients SET unit_price = 1.0  WHERE name='Vanilla Extract';
+UPDATE ingredients SET unit_price = 0.10 WHERE name='Baking Powder';
+
+CREATE TABLE recipes (
+    recipe_id INT AUTO_INCREMENT PRIMARY KEY,
+    recipe_name VARCHAR(50) NOT NULL,
+    description VARCHAR(255)
+);
+
+CREATE TABLE recipe_ingredients (
+    recipe_id INT,
+    ingredient_id INT,
+    required_quantity DECIMAL(8,2) NOT NULL,
+    
+    PRIMARY KEY (recipe_id, ingredient_id),
+    FOREIGN KEY (recipe_id) REFERENCES recipes(recipe_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (ingredient_id) REFERENCES ingredients(ingredient_id)
+        ON DELETE CASCADE
+);

@@ -24,7 +24,7 @@ public class TestSignup {
         String expected = "Signup successful";
         String actual = userService.signup(
                 "Asim",
-                "asim_unique_120",   
+                "asim_unique_130",   
                 "12345",
                 "12345"
         );

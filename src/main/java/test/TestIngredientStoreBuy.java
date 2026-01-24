@@ -14,8 +14,8 @@ public class TestIngredientStoreBuy {
 
         System.out.println("=== INGREDIENT STORE BUY UNIT TESTS STARTED ===\n");
         
-        userService.signup("Asim", "ingredient_user_25", "pass123", "pass123");
-        testUser = userService.login("ingredient_user_25", "pass123");
+        userService.signup("Asim", "ingredient_user_30", "pass123", "pass123");
+        testUser = userService.login("ingredient_user_30", "pass123");
 
         testBuyWithSufficientFunds();
         testBuyWithInsufficientFunds();
@@ -27,8 +27,8 @@ public class TestIngredientStoreBuy {
     private static void testBuyWithSufficientFunds() {
         System.out.println("Test Case 1: Buy Ingredient with Sufficient Funds");
 
-        int ingredientId = 1;
-        int quantity = 2;
+        int ingredientId = 9;
+        int quantity = 1;
         String expected = "Bought successfully";
 
         String actual = ingredientService.buyIngredient(testUser, ingredientId, quantity);
@@ -42,7 +42,7 @@ public class TestIngredientStoreBuy {
     private static void testBuyWithInsufficientFunds() {
         System.out.println("Test Case 2: Buy Ingredient with Insufficient Funds");
 
-        int ingredientId = 2;
+        int ingredientId = 9;
         int quantity = 1000;  
         String expected = "Not enough money";
 
@@ -58,9 +58,9 @@ public class TestIngredientStoreBuy {
     private static void testBuySameIngredientMultipleTimes() {
         System.out.println("Test Case 3: Buy Same Ingredient Multiple Times");
 
-        int ingredientId = 2;
+        int ingredientId = 9;
         int firstQuantity = 1;
-        int secondQuantity = 3;
+        int secondQuantity = 10;
 
         ingredientService.buyIngredient(testUser, ingredientId, firstQuantity);
 

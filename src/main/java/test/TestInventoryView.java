@@ -19,17 +19,17 @@ public class TestInventoryView {
 
     public static void main(String[] args) {
 
-        System.out.println("=== INVENTORY VIEW & SORT UNIT TESTS STARTED ===\n");
+       System.out.println("=== INVENTORY VIEW & SORT UNIT TESTS STARTED ===\n");
 
-        setupTestUserAndInventory();
+       setupTestUserAndInventory();
 
-        testViewUserInventory();
-        testSortByQuantityAscending();
-        testSortByQuantityDescending();
-        testSortByTotalValueAscending();
-        testSortByTotalValueDescending();
-        testCalculateTotalInventoryValue();
-        testViewEmptyInventory();
+       testViewUserInventory();
+       testSortByQuantityAscending();
+       testSortByQuantityDescending();
+       testSortByTotalValueAscending();
+       testSortByTotalValueDescending();
+       testCalculateTotalInventoryValue();
+       testViewEmptyInventory();
 
         System.out.println("\n=== INVENTORY VIEW & SORT UNIT TESTS COMPLETED ===");
     }
