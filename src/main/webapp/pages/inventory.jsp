@@ -426,7 +426,7 @@
                         </table>
                     </div>
                     <div class="total-value-bar">
-                        TOTAL INVENTORY VALUE: $<%= String.format("%.2f", totalValue != null ? totalValue : 0) %>
+                        TOTAL INVENTORY VALUE: $<%= totalValue != null ? totalValue : 0 %>
                     </div>
                 <%
                     }

@@ -236,7 +236,7 @@
                 <img src="<%= request.getContextPath() %>/images/production-area.jpg" alt="Production Area">
             </div>
             <div class="card-title">Production Area</div>
-            <a href="<%= request.getContextPath() %>/pages/production-area.jsp" class="card-btn">Go</a>
+            <a href="<%= request.getContextPath() %>/BakeryItemController" class="card-btn">Go</a>
         </div>
 
         <div class="card">

@@ -20,18 +20,19 @@ public class InventoryController extends HttpServlet {
 
     public InventoryController() {
         super();
-        inventoryService = new InventoryService();
     }
 
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("user");
 
         if (user != null) {
-            ArrayList<InventoryIngredient> inventoryList = inventoryService.getUserInventory(user.getUserId());
-            double totalValue = inventoryService.calculateTotalInventoryValue(inventoryList);
+            inventoryService = new InventoryService(user.getUserId());
+
+            ArrayList<InventoryIngredient> inventoryList = inventoryService.getUserInventory();
+            double totalValue = inventoryService.calculateTotalInventoryValue();
 
             request.setAttribute("inventoryList", inventoryList);
             request.setAttribute("totalInventoryValue", totalValue);
@@ -42,7 +43,7 @@ public class InventoryController extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String action = request.getParameter("action");
 
         if ("sortInventory".equals(action)) {
@@ -52,24 +53,21 @@ public class InventoryController extends HttpServlet {
 
     private void handleSortInventory(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
-        HttpSession session = request.getSession();
-        User user = (User) session.getAttribute("user");
+
         String sortType = request.getParameter("sortType");
 
-        ArrayList<InventoryIngredient> inventoryList = inventoryService.getUserInventory(user.getUserId());
-
         if ("quantityAscending".equals(sortType)) {
-            inventoryList = inventoryService.sortByQuantity(inventoryList, true);
+            inventoryService.sortByQuantity(true);
         } else if ("quantityDescending".equals(sortType)) {
-            inventoryList = inventoryService.sortByQuantity(inventoryList, false);
+            inventoryService.sortByQuantity(false);
         } else if ("valueAscending".equals(sortType)) {
-            inventoryList = inventoryService.sortByTotalValue(inventoryList, true);
+            inventoryService.sortByTotalValue(true);
         } else if ("valueDescending".equals(sortType)) {
-            inventoryList = inventoryService.sortByTotalValue(inventoryList, false);
+            inventoryService.sortByTotalValue(false);
         }
 
-        double totalValue = inventoryService.calculateTotalInventoryValue(inventoryList);
+        ArrayList<InventoryIngredient> inventoryList = inventoryService.getUserInventory();
+        double totalValue = inventoryService.calculateTotalInventoryValue();
 
         request.setAttribute("inventoryList", inventoryList);
         request.setAttribute("totalInventoryValue", totalValue);

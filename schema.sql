@@ -1,3 +1,5 @@
+-- User Module
+
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -5,6 +7,8 @@ CREATE TABLE users (
     password VARCHAR(50) NOT NULL,
     revenue DECIMAL(10,2) NOT NULL DEFAULT 100.0 
 );
+
+-- Inventory Module
 
 CREATE TABLE inventories (
     inventory_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -67,20 +71,95 @@ UPDATE ingredients SET unit_price = 0.05 WHERE name='Salt';
 UPDATE ingredients SET unit_price = 1.0  WHERE name='Vanilla Extract';
 UPDATE ingredients SET unit_price = 0.10 WHERE name='Baking Powder';
 
-CREATE TABLE recipes (
-    recipe_id INT AUTO_INCREMENT PRIMARY KEY,
-    recipe_name VARCHAR(50) NOT NULL,
-    description VARCHAR(255)
+-- Production Area Module
+
+CREATE TABLE bakery_items (
+    bakery_item_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    description VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE recipe_ingredients (
-    recipe_id INT,
+INSERT INTO bakery_items (name, description) VALUES
+('Bread', 'Freshly baked bread made using traditional yeast-based dough'),
+('Sponge Cake', 'Light and airy cake with a soft sponge texture'),
+('Plain Cake', 'Soft and rich cake with a buttery flavor'),
+('Chocolate Cake', 'Rich chocolate-flavored cake with a moist texture'),
+('Cookies', 'Crunchy baked cookies with a buttery vanilla flavor'),
+('Muffins', 'Soft and fluffy baked muffins'),
+('Strawberry Muffin', 'Soft muffins baked with fresh strawberry flavor'),
+('Blueberry Muffin', 'Light muffins filled with blueberries');
+
+ALTER TABLE bakery_items
+ADD COLUMN category VARCHAR(50) NOT NULL;
+
+UPDATE bakery_items SET category='Bread & Dough Item' WHERE name='Bread';
+UPDATE bakery_items SET category='Cake' WHERE name IN ('Sponge Cake','Plain Cake','Chocolate Cake');
+UPDATE bakery_items SET category='Cookies & Muffins' WHERE name IN ('Cookies','Muffins');
+UPDATE bakery_items SET category='Fruit-Based Bakery Item' WHERE name IN ('Strawberry Muffin','Blueberry Muffin');
+
+CREATE TABLE bakery_item_ingredients (
+    bakery_item_id INT,
     ingredient_id INT,
-    required_quantity DECIMAL(8,2) NOT NULL,
-    
-    PRIMARY KEY (recipe_id, ingredient_id),
-    FOREIGN KEY (recipe_id) REFERENCES recipes(recipe_id)
-        ON DELETE CASCADE,
+    required_quantity INT,
+
+    PRIMARY KEY (bakery_item_id, ingredient_id),
+
+    FOREIGN KEY (bakery_item_id) REFERENCES bakery_items(bakery_item_id),
     FOREIGN KEY (ingredient_id) REFERENCES ingredients(ingredient_id)
-        ON DELETE CASCADE
 );
+
+INSERT INTO bakery_item_ingredients VALUES
+(1, 1, 500),   
+(1, 5, 300),   
+(1, 7, 10),    
+(1, 8, 5),    
+(1, 3, 50);    
+
+INSERT INTO bakery_item_ingredients VALUES
+(2, 1, 250),   
+(2, 2, 200),   
+(2, 4, 4),     
+(2, 9, 5),     
+(2, 10, 8);   
+
+INSERT INTO bakery_item_ingredients VALUES
+(3, 1, 300),   
+(3, 2, 220),   
+(3, 3, 180),   
+(3, 4, 3),     
+(3, 10, 6);    
+
+INSERT INTO bakery_item_ingredients VALUES
+(4, 1, 280),   
+(4, 2, 200),   
+(4, 6, 150),   
+(4, 3, 150),   
+(4, 4, 3);     
+
+INSERT INTO bakery_item_ingredients VALUES
+(5, 1, 200),   
+(5, 3, 120),   
+(5, 2, 150),   
+(5, 4, 2),     
+(5, 9, 4);    
+
+INSERT INTO bakery_item_ingredients VALUES
+(6, 1, 260),   
+(6, 2, 180),   
+(6, 5, 200),   
+(6, 4, 2),     
+(6, 10, 7);    
+
+INSERT INTO bakery_item_ingredients VALUES
+(7, 1, 250),   
+(7, 2, 160),   
+(7, 11, 120),  
+(7, 5, 180),  
+(7, 10, 6);   
+
+INSERT INTO bakery_item_ingredients VALUES
+(8, 1, 250),   
+(8, 2, 160),   
+(8, 12, 120),  
+(8, 5, 180),   
+(8, 10, 6);    

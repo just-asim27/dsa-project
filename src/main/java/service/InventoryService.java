@@ -10,23 +10,23 @@ import java.util.Comparator;
 public class InventoryService {
 
     private InventoryDAO inventoryDAO;
+    private ArrayList<InventoryIngredient> inventoryList; 
 
-    public InventoryService() {
+    public InventoryService(int userId) {
         this.inventoryDAO = new InventoryDAO();
-    }
-
-    public ArrayList<InventoryIngredient> getUserInventory(int userId) {
-        ArrayList<InventoryIngredient> inventoryList = inventoryDAO.getInventoryByUserId(userId);
+        this.inventoryList = inventoryDAO.getInventoryByUserId(userId);
 
         for (InventoryIngredient ingredient : inventoryList) {
             double totalValue = ingredient.getUnitPrice() * ingredient.getQuantity();
             ingredient.setTotalValue(totalValue);
         }
-
-        return inventoryList;
     }
 
-    public double calculateTotalInventoryValue(ArrayList<InventoryIngredient> inventoryList) {
+    public ArrayList<InventoryIngredient> getUserInventory() {
+        return new ArrayList<>(inventoryList);
+    }
+
+    public double calculateTotalInventoryValue() {
         double total = 0;
         for (InventoryIngredient ingredient : inventoryList) {
             total += ingredient.getTotalValue();
@@ -34,7 +34,7 @@ public class InventoryService {
         return total;
     }
 
-    public ArrayList<InventoryIngredient> sortByQuantity(ArrayList<InventoryIngredient> inventoryList, boolean ascending) {
+    public ArrayList<InventoryIngredient> sortByQuantity(boolean ascending) {
         ArrayList<InventoryIngredient> sortedList = new ArrayList<>(inventoryList);
 
         Collections.sort(sortedList, new Comparator<InventoryIngredient>() {
@@ -49,7 +49,7 @@ public class InventoryService {
         return sortedList;
     }
 
-    public ArrayList<InventoryIngredient> sortByTotalValue(ArrayList<InventoryIngredient> inventoryList, boolean ascending) {
+    public ArrayList<InventoryIngredient> sortByTotalValue(boolean ascending) {
         ArrayList<InventoryIngredient> sortedList = new ArrayList<>(inventoryList);
 
         Collections.sort(sortedList, new Comparator<InventoryIngredient>() {

@@ -4,6 +4,7 @@ import dao.UserDAO;
 import java.util.HashMap;
 import java.util.HashSet;
 import model.User;
+import java.util.ArrayList;
 
 public class UserService {
 
@@ -17,16 +18,14 @@ public class UserService {
         usernameSet = new HashSet<>();
         loginMap = new HashMap<>();
         
-        String[] existingUsernames = userDAO.getAllUsernames();
+        ArrayList<User> allUsers = userDAO.getAllUsers(); 
 
-        for (String username : existingUsernames) {
-            usernameSet.add(username); 
-            User user = userDAO.getUserByUsername(username); 
-            if (user != null) {
-                loginMap.put(username, user); 
-            }
+        for (User user : allUsers) {
+            usernameSet.add(user.getUsername());
+            loginMap.put(user.getUsername(), user);
         }
     }
+
 
     public String signup(String name, String username, String password, String confirmPassword) {
 

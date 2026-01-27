@@ -30,49 +30,27 @@ public class UserDAO {
         }
     }
 
-    public String[] getAllUsernames() {
-        String sql = "SELECT username FROM users";
-        ArrayList<String> list = new ArrayList<>();
-
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-
+    public ArrayList<User> getAllUsers() {
+        ArrayList<User> users = new ArrayList<>();
+        try {
+            String sql = "SELECT user_id, name, username, password, revenue FROM users";
+            Connection conn = DBConnection.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+            
             while (rs.next()) {
-                list.add(rs.getString("username"));
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return list.toArray(new String[0]);
-    }
-
-    public User getUserByUsername(String username) {
-        String sql = "SELECT * FROM users WHERE username = ?";
-
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setString(1, username);
-            ResultSet rs = stmt.executeQuery();
-
-            if (rs.next()) {
-                int userId = rs.getInt("user_id");
+                int id = rs.getInt("user_id");
                 String name = rs.getString("name");
-                String uname = rs.getString("username");
+                String username = rs.getString("username");
                 String password = rs.getString("password");
                 double revenue = rs.getDouble("revenue");
-
-                return new User(userId, name, uname, password, revenue);
+                
+                users.add(new User(id, name, username, password, revenue));
             }
-
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
-        return null; 
+        return users;
     }
 
     public int getLastInsertedId() {

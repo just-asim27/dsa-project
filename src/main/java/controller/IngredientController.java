@@ -23,17 +23,19 @@ public class IngredientController extends HttpServlet {
         ingredientService = new IngredientService();
     }
 
+    @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         ArrayList<Ingredient> ingredients = ingredientService.getAllIngredients();
         request.setAttribute("ingredients", ingredients);
         request.getRequestDispatcher("/pages/ingredient-store.jsp").forward(request, response);
     }
 
+    @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String action = request.getParameter("action");
 
         if ("buyIngredient".equals(action)) {
@@ -45,7 +47,7 @@ public class IngredientController extends HttpServlet {
 
     private void handleBuyIngredient(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         HttpSession session = request.getSession();
         User user = (User) session.getAttribute("user");
 
@@ -64,27 +66,27 @@ public class IngredientController extends HttpServlet {
                 session.setAttribute("user", user);
                 response.sendRedirect(request.getContextPath() + "/InventoryController");
             } else {
-                ArrayList<Ingredient> ingredients = ingredientService.getAllIngredients();
-                request.setAttribute("ingredients", ingredients);
+                request.setAttribute("ingredients", ingredientService.getAllIngredients());
                 request.setAttribute("error", result);
                 request.getRequestDispatcher("/pages/ingredient-store.jsp").forward(request, response);
             }
+
         } catch (NumberFormatException e) {
+            request.setAttribute("ingredients", ingredientService.getAllIngredients());
             request.setAttribute("error", "Invalid input");
-            ArrayList<Ingredient> ingredients = ingredientService.getAllIngredients();
-            request.setAttribute("ingredients", ingredients);
             request.getRequestDispatcher("/pages/ingredient-store.jsp").forward(request, response);
         }
     }
 
     private void handleSortIngredients(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String sortOrder = request.getParameter("sortOrder");
         boolean ascending = "ascending".equals(sortOrder);
 
-        ArrayList<Ingredient> ingredients = ingredientService.getAllIngredientsSortedByPrice(ascending);
-        request.setAttribute("ingredients", ingredients);
+        ArrayList<Ingredient> sortedIngredients = ingredientService.getAllIngredientsSortedByPrice(ascending);
+
+        request.setAttribute("ingredients", sortedIngredients);
         request.getRequestDispatcher("/pages/ingredient-store.jsp").forward(request, response);
     }
 }

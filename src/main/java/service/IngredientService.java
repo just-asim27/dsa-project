@@ -15,21 +15,23 @@ public class IngredientService {
     private IngredientDAO ingredientDAO;
     private InventoryDAO inventoryDAO;
     private UserDAO userDAO;
+    private ArrayList<Ingredient> ingredientList;
 
     public IngredientService() {
         ingredientDAO = new IngredientDAO();
         inventoryDAO = new InventoryDAO();
         userDAO = new UserDAO();
+        ingredientList = ingredientDAO.getAllIngredients();
     }
 
     public ArrayList<Ingredient> getAllIngredients() {
-        return ingredientDAO.getAllIngredients();
+        return new ArrayList<>(ingredientList);
     }
 
     public ArrayList<Ingredient> getAllIngredientsSortedByPrice(boolean ascending) {
-        ArrayList<Ingredient> list = ingredientDAO.getAllIngredients();
+        ArrayList<Ingredient> sortedList = new ArrayList<>(ingredientList);
 
-        Collections.sort(list, new Comparator<Ingredient>() {
+        Collections.sort(sortedList, new Comparator<Ingredient>() {
             @Override
             public int compare(Ingredient i1, Ingredient i2) {
                 return ascending ?
@@ -38,11 +40,17 @@ public class IngredientService {
             }
         });
 
-        return list;
+        return sortedList;
     }
 
     public String buyIngredient(User user, int ingredientId, int quantity) {
-        Ingredient ingredient = ingredientDAO.getIngredientById(ingredientId);
+        Ingredient ingredient = null;
+        for (Ingredient ing : ingredientList) {
+            if (ing.getIngredientId() == ingredientId) {
+                ingredient = ing;
+                break;
+            }
+        }
 
         double totalCost = ingredient.getUnitPrice() * quantity;
         if (user.getRevenue() < totalCost) return "Not enough money";
@@ -64,4 +72,5 @@ public class IngredientService {
 
         return "Bought successfully";
     }
+
 }

@@ -36,12 +36,12 @@ public class TestIngredientStoreView {
 
     private static void testSortIngredientsByPriceAscending() {
         System.out.println("Test Case 2: Sort Ingredients by Price (Ascending)");
-
-        ArrayList<Ingredient> list = ingredientService.getAllIngredientsSortedByPrice(true);
+        
+        ArrayList<Ingredient> sortedList = ingredientService.getAllIngredientsSortedByPrice(true);
 
         System.out.println("Expected: List sorted from lowest to highest price");
         System.out.println("Actual  :");
-        for (Ingredient ing : list) {
+        for (Ingredient ing : sortedList) {
             System.out.println(" - " + ing.getName() + " | $" + ing.getUnitPrice());
         }
 
@@ -50,12 +50,12 @@ public class TestIngredientStoreView {
 
     private static void testSortIngredientsByPriceDescending() {
         System.out.println("Test Case 3: Sort Ingredients by Price (Descending)");
-
-        ArrayList<Ingredient> list = ingredientService.getAllIngredientsSortedByPrice(false);
+        
+        ArrayList<Ingredient> sortedList = ingredientService.getAllIngredientsSortedByPrice(false);
 
         System.out.println("Expected: List sorted from highest to lowest price");
         System.out.println("Actual  :");
-        for (Ingredient ing : list) {
+        for (Ingredient ing : sortedList) {
             System.out.println(" - " + ing.getName() + " | $" + ing.getUnitPrice());
         }
 
