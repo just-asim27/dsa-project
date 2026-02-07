@@ -133,6 +133,29 @@
             display: flex;
             gap: 30px;
         }
+        
+        .store-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #8b5a2b;
+            color: #f5e6d3;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .store-button:hover {
+            background-color: #6d4423;
+            transform: translateY(-2px);
+        }
 
         .store-section {
             flex: 1;
@@ -429,10 +452,12 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Name</th>
-                                <th>Description</th>
-                                <th>Category</th>
-                                <th>Action</th>
+                                <th>BAKERY ITEM</th>
+                                <th>CATEGORY</th>
+                                <th>BAKING TIME</th>
+                                <th>SELLING PRICE</th>
+                                <th>DESCRIPTION</th>
+                                <th>ACTION</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -451,11 +476,13 @@
                             %>
                                 <tr>
                                     <td><%= item.getName() %></td>
-                                    <td><%= item.getDescription() %></td>
                                     <td><%= item.getCategory() %></td>
+                                    <td><%= item.getBakingTime() %>s</td>
+                                    <td>$<%= String.format("%.2f", item.getSellingPrice()) %></td>
+                                    <td><%= item.getDescription() %></td>
                                     <td>
     									<div style="display: flex; gap: 8px; justify-content: center;">
-        									<form action="<%= request.getContextPath() %>/BakeController" method="GET">
+        									<form action="<%= request.getContextPath() %>/BakeryItemController" method="GET">
             									<input type="hidden" name="bakeryItemId" value="<%= item.getBakeryItemId() %>">
             									<button type="submit" class="buy-btn">BAKE</button>
         									</form>
@@ -478,6 +505,7 @@
         </div>
 
         <div class="sidebar">
+        	<a href="<%= request.getContextPath() %>/BakeryItemQueueController?action=viewQueue" class="store-button">BAKING QUEUE</a>
             <div class="sort-section">
                 <form action="<%= request.getContextPath() %>/BakeryItemController" method="GET">
                     <label class="sort-label">Filter by Category</label>
@@ -492,6 +520,23 @@
                     <button type="submit" class="apply-button">APPLY</button>
                 </form>
             </div>
+            <br>
+            <div class="sort-section">
+    			<form action="<%= request.getContextPath() %>/BakeryItemController" method="POST">
+        			<input type="hidden" name="action" value="sortBakeryItems">
+
+        			<label class="sort-label">Sort Bakery Items</label>
+        			<select name="sortType" class="sort-select">
+            			<option value="">-- Select --</option>
+            			<option value="bakingTimeAsc">Baking Time (Ascending)</option>
+            			<option value="bakingTimeDesc">Baking Time (Descending)</option>
+            			<option value="priceAsc">Selling Price (Ascending)</option>
+            			<option value="priceDesc">Selling Price (Descending)</option>
+        			</select>
+
+        			<button type="submit" class="apply-button">APPLY</button>
+    			</form>
+			</div>
         </div>
     </div>
 </body>
