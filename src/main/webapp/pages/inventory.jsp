@@ -104,6 +104,7 @@
         .profile-icon:hover svg {
             transform: translateY(-2px);
         }
+        
         .title {
             text-align: center;
             font-size: 42px;
@@ -111,6 +112,7 @@
             margin-bottom: 35px;
             text-transform: uppercase;
         }
+        
         .main-container {
             max-width: 1400px;
             margin: 0 auto;
@@ -316,7 +318,6 @@
             }
         }
         
-        /* SVG Back Button */
         .button-group-top {
             position: absolute;
             top: 30px;
@@ -389,48 +390,55 @@
                         (ArrayList<InventoryIngredient>) request.getAttribute("inventoryList");
                     Double totalValue = (Double) request.getAttribute("totalInventoryValue");
                     
-                    if (inventoryList == null || inventoryList.isEmpty()) {
                 %>
-                    <div class="empty-message">
-                        Inventory is empty (no ingredients purchased yet)
-                    </div>
-                <%
-                    } else {
-                %>
-                    <div class="scroll-area">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>NAME</th>
-                                    <th>UNIT</th>
-                                    <th>UNIT PRICE</th>
-                                    <th>QUANTITY</th>
-                                    <th>TOTAL VALUE</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <%
-                                    for (InventoryIngredient ingredient : inventoryList) {
-                                %>
-                                <tr>
-                                    <td><%= ingredient.getName() %></td>
-                                    <td><%= ingredient.getUnit() %></td>
-                                    <td>$<%= ingredient.getUnitPrice() %></td>
-                                    <td><%= ingredient.getQuantity() %></td>
-                                    <td>$<%= ingredient.getTotalValue() %></td>
-                                </tr>
-                                <%
-                                    }
-                                %>
-                            </tbody>
-                        </table>
-                    </div>
-                    <div class="total-value-bar">
-                        TOTAL INVENTORY VALUE: $<%= totalValue != null ? totalValue : 0 %>
-                    </div>
-                <%
+                <div class="scroll-area">
+    <table>
+        <thead>
+            <tr>
+                <th>INGREDIENT</th>
+                <th>UNIT</th>
+                <th>UNIT PRICE</th>
+                <th>QUANTITY</th>
+                <th>TOTAL VALUE</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%
+                if (inventoryList == null || inventoryList.isEmpty()) {
+            %>
+            <tr>
+                <td colspan="5" style="padding: 40px;">
+                    No ingredients purchased yet
+                </td>
+            </tr>
+            <%
+                } else {
+                    for (InventoryIngredient ingredient : inventoryList) {
+            %>
+            <tr>
+                <td><%= ingredient.getName() %></td>
+                <td><%= ingredient.getUnit() %></td>
+                <td>$<%= ingredient.getUnitPrice() %></td>
+                <td><%= ingredient.getQuantity() %></td>
+                <td>$<%= String.format("%.2f", ingredient.getTotalValue()) %></td>
+            </tr>
+            <%
                     }
-                %>
+                }
+            %>
+        </tbody>
+    </table>
+</div>
+
+<%
+    if (inventoryList != null && !inventoryList.isEmpty()) {
+%>
+<div class="total-value-bar">
+    TOTAL INVENTORY VALUE: $<%= totalValue != null ? String.format("%.2f", totalValue) : 0.00 %>
+</div>
+<%
+    }
+%>
             </div>
         </div>
         <div class="sidebar">

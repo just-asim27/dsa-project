@@ -8,7 +8,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-
 import model.User;
 import model.Ingredient;
 import service.IngredientService;
@@ -81,12 +80,18 @@ public class IngredientController extends HttpServlet {
     private void handleSortIngredients(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String sortOrder = request.getParameter("sortOrder");
-        boolean ascending = "ascending".equals(sortOrder);
+    	String sortOrder = request.getParameter("sortOrder");
 
-        ArrayList<Ingredient> sortedIngredients = ingredientService.getAllIngredientsSortedByPrice(ascending);
+        ArrayList<Ingredient> ingredients;
 
-        request.setAttribute("ingredients", sortedIngredients);
+        if (sortOrder == null || sortOrder.isEmpty()) {
+            ingredients = ingredientService.getAllIngredients();
+        } else {
+            boolean ascending = "ascending".equals(sortOrder);
+            ingredients = ingredientService.getAllIngredientsSortedByPrice(ascending);
+        }
+
+        request.setAttribute("ingredients", ingredients);
         request.getRequestDispatcher("/pages/ingredient-store.jsp").forward(request, response);
     }
 }

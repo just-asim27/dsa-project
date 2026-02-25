@@ -2,7 +2,6 @@ package service;
 
 import dao.InventoryDAO;
 import model.InventoryIngredient;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -11,10 +10,12 @@ public class InventoryService {
 
     private InventoryDAO inventoryDAO;
     private ArrayList<InventoryIngredient> inventoryList; 
+    private int inventoryId;
 
     public InventoryService(int userId) {
         this.inventoryDAO = new InventoryDAO();
-        this.inventoryList = inventoryDAO.getInventoryByUserId(userId);
+        this.inventoryList = inventoryDAO.getInventoryByUserId(userId); 
+        this.inventoryId = inventoryDAO.getInventoryIdByUser(userId);
 
         for (InventoryIngredient ingredient : inventoryList) {
             double totalValue = ingredient.getUnitPrice() * ingredient.getQuantity();
@@ -63,4 +64,24 @@ public class InventoryService {
 
         return sortedList;
     }
+    
+    public void deductIngredients(ArrayList<InventoryIngredient> ingredientsToDeduct) {
+        for (InventoryIngredient required : ingredientsToDeduct) {
+            for (InventoryIngredient actual : inventoryList) {
+                if (actual.getIngredientId() == required.getIngredientId()) {
+                    int newQty = actual.getQuantity() - required.getQuantity();
+                    actual.setQuantity(newQty);
+                    actual.setTotalValue(newQty * actual.getUnitPrice());
+
+                    inventoryDAO.updateIngredientQuantity(
+                        inventoryId, 
+                        actual.getIngredientId(), 
+                        newQty
+                    );
+                    break;
+                }
+            }
+        }
+    }
+
 }

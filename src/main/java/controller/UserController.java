@@ -7,9 +7,10 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import javax.servlet.annotation.WebServlet;
-
 import model.User;
 import service.UserService;
+import util.SessionRegistry;
+import service.OrderQueueService;
 
 @WebServlet("/UserController")
 public class UserController extends HttpServlet {
@@ -61,6 +62,7 @@ public class UserController extends HttpServlet {
         if (user != null) {
             HttpSession session = request.getSession();
             session.setAttribute("user", user);
+            SessionRegistry.addSession(user.getUserId(), session);
             response.sendRedirect(request.getContextPath() + "/pages/dashboard.jsp");
         } else {
             request.setAttribute("error", "Invalid username or password");
@@ -91,10 +93,20 @@ public class UserController extends HttpServlet {
 
         HttpSession session = request.getSession(false);
         if (session != null) {
+            User user = (User) session.getAttribute("user");
+            if (user != null) {
+
+                OrderQueueService orderQueueService = new OrderQueueService();
+                orderQueueService.removeUserQueue(user.getUserId());
+
+                SessionRegistry.removeSession(user.getUserId());
+            }
             session.invalidate();
         }
+
         response.sendRedirect(request.getContextPath() + "/index.jsp");
     }
+
     
     private void handleUpdateProfile(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -121,20 +133,27 @@ public class UserController extends HttpServlet {
     
     private void handleDeleteProfile(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
         String result = userService.deleteProfile(username, password);
 
         if ("Profile deleted successfully".equals(result)) {
-            HttpSession session = request.getSession();
-            session.invalidate();
-         
+            HttpSession session = request.getSession(false);
+            if (session != null) {
+                User user = (User) session.getAttribute("user");
+                if (user != null) {
+                    SessionRegistry.removeSession(user.getUserId());
+                }
+                session.invalidate();
+            }
             response.sendRedirect(request.getContextPath() + "/pages/login.jsp");
         } else {
             request.setAttribute("error", result);
-            request.getRequestDispatcher("/pages/confirmation.jsp").forward(request, response);
+            request.getRequestDispatcher("/pages/confirmation.jsp")
+                   .forward(request, response);
         }
     }
+
 }

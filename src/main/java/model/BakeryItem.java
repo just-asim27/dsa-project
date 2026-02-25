@@ -6,12 +6,16 @@ public class BakeryItem {
     private String name;
     private String description;
     private String category;
+    private int bakingTime;
+    private double sellingPrice;
 
-    public BakeryItem(int bakeryItemId, String name, String description, String category) {
+    public BakeryItem(int bakeryItemId, String name, String description, String category, int bakingTime, double sellingPrice) {
         this.bakeryItemId = bakeryItemId;
         this.name = name;
         this.description = description;
         this.category = category;
+        this.bakingTime = bakingTime;
+        this.sellingPrice = sellingPrice;
     }
 
     public int getBakeryItemId() {
@@ -39,9 +43,21 @@ public class BakeryItem {
     }
     
     public String getCategory() {
-    	return category;
+    		return category;
     }
+    
     public void setCategory(String category) {
-    	this.category = category;
+    		this.category = category;
+    }
+    
+    public int getBakingTime() { return bakingTime; }
+    public void setBakingTime(int bakingTime) { this.bakingTime = bakingTime; }
+    
+    public double getSellingPrice() {
+    		return sellingPrice;
+    }
+    
+    public void setSellingPrice(double sellingPrice) {
+    		this.sellingPrice = sellingPrice;
     }
 }

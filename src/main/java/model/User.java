@@ -26,8 +26,4 @@ public class User {
     public void setPassword(String password) { this.password = password; }
     public void setRevenue(double revenue) { this.revenue = revenue; }
 
-	@Override
-	public String toString() {
-		return "User [userId=" + userId + ", name=" + name + ", username=" + username + ", revenue=" + revenue + "]";
-	}
 }

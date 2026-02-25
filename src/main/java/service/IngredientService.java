@@ -5,7 +5,6 @@ import dao.InventoryDAO;
 import dao.UserDAO;
 import model.Ingredient;
 import model.User;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;

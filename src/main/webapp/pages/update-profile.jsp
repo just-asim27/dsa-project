@@ -1,5 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ page import="model.User" %>    
+<%
+    User user = (User) session.getAttribute("user");
+    if (user == null) {
+        response.sendRedirect(request.getContextPath() + "/pages/login.jsp");
+        return;
+    }
+%>        
 <!DOCTYPE html>
 <html>
 <head>
@@ -64,21 +72,30 @@
         }
 
         .error-container {
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            width: 280px;
-            padding: 15px 20px;
-            background-color: #F5DEB3;
-            border: 3px solid #D2691E;
-            border-radius: 15px;
-            display: none;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
+    			position: absolute;
+    			top: 30px;
+    			right: 30px;
+    			width: 280px;
+    			padding: 15px 20px;
+    			background-color: #F5DEB3;
+    			border: 3px solid #D2691E;
+    			border-radius: 15px;
+    			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 
-        .error-container.show {
-            display: block;
-        }
+    			opacity: 0;
+    			transform: translateY(-6px);
+    			pointer-events: none;
+
+    			transition:
+        			opacity 0.12s ease-out,
+        			transform 0.12s ease-out;
+		}
+
+		.error-container.show {
+    			opacity: 1;
+    			transform: translateY(0);
+    			pointer-events: auto;
+		}
 
         .error-header {
             display: flex;
@@ -230,7 +247,7 @@
                 <div class="form-group" style="flex: 1;">
                     <label class="form-label">Name:</label>
                     <input type="text" name="newName" class="form-input" 
-                           value="${sessionScope.user.name}" placeholder="Enter your name" required>
+                           value="<%= user.getName() %>" placeholder="Enter your name" required>
                 </div>
             </div>
 
@@ -238,22 +255,16 @@
                 <div class="form-group" style="flex: 1;">
                     <label class="form-label">Username:</label>
                     <input type="text" class="form-input" 
-                           value="@${sessionScope.user.username}" disabled>
-                    <input type="hidden" name="username" value="${sessionScope.user.username}">
+                           value="<%= user.getUsername() %>" disabled>
+                    <input type="hidden" name="username" value="<%= user.getUsername() %>">
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group" style="flex: 1;">
                     <label class="form-label">Password:</label>
-                    <%
-                        String password = "";
-                        if (session.getAttribute("user") != null) {
-                            password = ((model.User)session.getAttribute("user")).getPassword();
-                        }
-                    %>
                     <input type="password" name="newPassword" class="form-input" 
-                           value="<%= password %>" placeholder="Enter your password" required>
+                           value="<%= user.getPassword() %>" placeholder="Enter your password" required>
                 </div>
             </div>
 
@@ -261,12 +272,22 @@
                 <div class="form-group" style="flex: 1;">
                     <label class="form-label">Confirm Password:</label>
                     <input type="password" name="confirmPassword" class="form-input" 
-                           value="<%= password %>" placeholder="Confirm your password" required>
+                           value="<%= user.getPassword() %>" placeholder="Confirm your password" required>
                 </div>
             </div>
 
             <button type="submit" class="update-button">Update</button>
         </form>
     </div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const errorBox = document.querySelector(".error-container.show");
+    if (!errorBox) return;
+
+    setTimeout(() => {
+        errorBox.classList.remove("show");
+    }, 1200);
+});
+</script>    
 </body>
 </html>

@@ -2,7 +2,6 @@ package dao;
 
 import model.Ingredient;
 import util.DBConnection;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

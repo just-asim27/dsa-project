@@ -1,5 +1,3 @@
--- User Module
-
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -7,8 +5,6 @@ CREATE TABLE users (
     password VARCHAR(50) NOT NULL,
     revenue DECIMAL(10,2) NOT NULL DEFAULT 100.0 
 );
-
--- Inventory Module
 
 CREATE TABLE inventories (
     inventory_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -71,8 +67,6 @@ UPDATE ingredients SET unit_price = 0.05 WHERE name='Salt';
 UPDATE ingredients SET unit_price = 1.0  WHERE name='Vanilla Extract';
 UPDATE ingredients SET unit_price = 0.10 WHERE name='Baking Powder';
 
--- Production Area Module
-
 CREATE TABLE bakery_items (
     bakery_item_id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) NOT NULL UNIQUE,
@@ -96,6 +90,29 @@ UPDATE bakery_items SET category='Bread & Dough Item' WHERE name='Bread';
 UPDATE bakery_items SET category='Cake' WHERE name IN ('Sponge Cake','Plain Cake','Chocolate Cake');
 UPDATE bakery_items SET category='Cookies & Muffins' WHERE name IN ('Cookies','Muffins');
 UPDATE bakery_items SET category='Fruit-Based Bakery Item' WHERE name IN ('Strawberry Muffin','Blueberry Muffin');
+
+ALTER TABLE bakery_items
+ADD COLUMN baking_time INT NOT NULL;
+
+UPDATE bakery_items SET baking_time = 60 WHERE name = 'Bread';
+UPDATE bakery_items SET baking_time = 50 WHERE name = 'Sponge Cake';
+UPDATE bakery_items SET baking_time = 55 WHERE name = 'Plain Cake';
+UPDATE bakery_items SET baking_time = 58 WHERE name = 'Chocolate Cake';
+UPDATE bakery_items SET baking_time = 35 WHERE name = 'Cookies';
+UPDATE bakery_items SET baking_time = 40 WHERE name = 'Muffins';
+UPDATE bakery_items SET baking_time = 45 WHERE name = 'Strawberry Muffin';
+UPDATE bakery_items SET baking_time = 45 WHERE name = 'Blueberry Muffin';
+
+ALTER TABLE bakery_items
+ADD COLUMN selling_price DECIMAL(10,2) NOT NULL;
+
+UPDATE bakery_items b
+SET selling_price = (
+    SELECT ROUND(SUM(bii.required_quantity * i.unit_price) * 1.20, 2)
+    FROM bakery_item_ingredients bii
+    JOIN ingredients i ON bii.ingredient_id = i.ingredient_id
+    WHERE bii.bakery_item_id = b.bakery_item_id
+);
 
 CREATE TABLE bakery_item_ingredients (
     bakery_item_id INT,
@@ -163,3 +180,17 @@ INSERT INTO bakery_item_ingredients VALUES
 (8, 12, 120),  
 (8, 5, 180),   
 (8, 10, 6);    
+
+CREATE TABLE bakery_shop_items (
+    user_id INT,
+    bakery_item_id INT,
+    quantity INT NOT NULL,
+    
+    PRIMARY KEY (user_id, bakery_item_id),
+    
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+        ON DELETE CASCADE,
+    
+    FOREIGN KEY (bakery_item_id) REFERENCES bakery_items(bakery_item_id)
+        ON DELETE CASCADE
+);

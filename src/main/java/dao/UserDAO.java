@@ -5,30 +5,35 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-
 import util.DBConnection;
 import model.User;
 
 public class UserDAO {
 
-    public boolean insertUser(String name, String username, String password) {
-        String sql = "INSERT INTO users (name, username, password) VALUES (?, ?, ?)";
+	public int insertUserAndReturnId(String name, String username, String password) {
+	    String sql = "INSERT INTO users (name, username, password) VALUES (?, ?, ?)";
 
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+	    try (Connection conn = DBConnection.getConnection();
+	         PreparedStatement stmt =
+	             conn.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
 
-            stmt.setString(1, name);
-            stmt.setString(2, username);
-            stmt.setString(3, password);
+	        stmt.setString(1, name);
+	        stmt.setString(2, username);
+	        stmt.setString(3, password);
 
-            stmt.executeUpdate();
-            return true;
+	        stmt.executeUpdate();
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
+	        ResultSet rs = stmt.getGeneratedKeys();
+	        if (rs.next()) {
+	            return rs.getInt(1); 
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    return -1;
+	}
 
     public ArrayList<User> getAllUsers() {
         ArrayList<User> users = new ArrayList<>();
@@ -51,24 +56,6 @@ public class UserDAO {
             e.printStackTrace();
         }
         return users;
-    }
-
-    public int getLastInsertedId() {
-        String sql = "SELECT LAST_INSERT_ID() AS last_id"; 
-
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-
-            if (rs.next()) {
-                return rs.getInt("last_id");
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return -1; 
     }
     
     public boolean deleteUserByUsername(String username) {

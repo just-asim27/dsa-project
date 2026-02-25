@@ -27,6 +27,7 @@
             min-height: 100vh;
             padding: 20px;
         }
+        
         .header {
             display: flex;
             justify-content: space-between;
@@ -35,27 +36,27 @@
         }
 
         .logout-btn {
-    		background-color: #8b5a2b;
-    		color: #f5e6d3;
-    		padding: 10px 30px;
-    		border-radius: 50px;
-    		font-size: 18px;
-    		font-weight: bold;
-    		border: none;
-    		outline: none;
-    		cursor: pointer;
-    		box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
-    		transition: all 0.3s ease;
+    			background-color: #8b5a2b;
+    			color: #f5e6d3;
+    			padding: 10px 30px;
+    			border-radius: 50px;
+    			font-size: 18px;
+    			font-weight: bold;
+    			border: none;
+    			outline: none;
+    			cursor: pointer;
+    			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+    			transition: all 0.3s ease;
 		}
 
 		.logout-btn:hover {
-    		background-color: #6d4423;
-    		transform: translateY(-2px);
+    			background-color: #6d4423;
+    			transform: translateY(-2px);
 		}
 
 		.logout-btn:active {
-    		transform: translateY(0);
-    		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    			transform: translateY(0);
+    			box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
 		}
 
         .user-info {
@@ -90,34 +91,35 @@
         }
         
         .profile-icon {
-    		width: 60px;
-    		height: 60px;
-    		background-color: #d4a574;
-    		border-radius: 50%;
-    		display: flex;
-    		justify-content: center;
-    		align-items: center;
-    		cursor: pointer;
-    		transition: all 0.3s ease;
-    		box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    			width: 60px;
+    			height: 60px;
+    			background-color: #d4a574;
+    			border-radius: 50%;
+    			display: flex;
+    			justify-content: center;
+    			align-items: center;
+    			cursor: pointer;
+    			transition: all 0.3s ease;
+    			box-shadow: 0 4px 8px rgba(0,0,0,0.25);
 		}
 
 		.profile-icon:hover {
-    		background-color: #c09363;
-    		transform: scale(1.08);
-    		box-shadow: 0 8px 16px rgba(0,0,0,0.35);
+    			background-color: #c09363;
+    			transform: scale(1.08);
+    			box-shadow: 0 8px 16px rgba(0,0,0,0.35);
 		}
 
 		.profile-icon svg {
-    		width: 35px;
-    		height: 35px;
-    		fill: #f5e6d3;
-    		transition: transform 0.3s ease;
+    			width: 35px;
+    			height: 35px;
+    			fill: #f5e6d3;
+    			transition: transform 0.3s ease;
 		}
 
 		.profile-icon:hover svg {
-    		transform: translateY(-2px);
-		}		
+    			transform: translateY(-2px);
+		}
+				
         .title {
             text-align: center;
             font-size: 42px;
@@ -125,6 +127,7 @@
             margin-bottom: 35px;
             text-transform: uppercase;
         }
+        
         .dashboard-container {
             display: flex;
             justify-content: center;
@@ -244,7 +247,7 @@
                 <img src="<%= request.getContextPath() %>/images/bakery-shop.jpeg" alt="Bakery Shop">
             </div>
             <div class="card-title">Bakery Shop</div>
-            <a href="<%= request.getContextPath() %>/pages/bakery-shop.jsp" class="card-btn">View</a>
+            <a href="<%= request.getContextPath() %>/BakeryShopItemController" class="card-btn">View</a>
         </div>
 
     </div>

@@ -8,7 +8,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-
 import model.User;
 import model.InventoryIngredient;
 import service.InventoryService;
@@ -55,21 +54,22 @@ public class InventoryController extends HttpServlet {
             throws ServletException, IOException {
 
         String sortType = request.getParameter("sortType");
+        ArrayList<InventoryIngredient> sortedInventoryList = inventoryService.getUserInventory();
 
         if ("quantityAscending".equals(sortType)) {
-            inventoryService.sortByQuantity(true);
+            sortedInventoryList =  inventoryService.sortByQuantity(true);
         } else if ("quantityDescending".equals(sortType)) {
-            inventoryService.sortByQuantity(false);
+            sortedInventoryList =  inventoryService.sortByQuantity(false);
         } else if ("valueAscending".equals(sortType)) {
-            inventoryService.sortByTotalValue(true);
+            sortedInventoryList =  inventoryService.sortByTotalValue(true);
         } else if ("valueDescending".equals(sortType)) {
-            inventoryService.sortByTotalValue(false);
+            sortedInventoryList = inventoryService.sortByTotalValue(false);
         }
 
-        ArrayList<InventoryIngredient> inventoryList = inventoryService.getUserInventory();
+       
         double totalValue = inventoryService.calculateTotalInventoryValue();
 
-        request.setAttribute("inventoryList", inventoryList);
+        request.setAttribute("inventoryList", sortedInventoryList);
         request.setAttribute("totalInventoryValue", totalValue);
 
         request.getRequestDispatcher("/pages/inventory.jsp").forward(request, response);

@@ -18,22 +18,24 @@
     <title>Recipe Details</title>
     <style>
         * { margin:0; padding:0; box-sizing:border-box; }
+        
         body {
             font-family: 'Arial Black', Arial, sans-serif;
             background: url('<%= request.getContextPath() %>/images/dashboard-background.jpeg') center / cover no-repeat;
             min-height:100vh; padding:20px;
         }
-                .header {
-    		display: flex;
-    		justify-content: space-between; 
-    		align-items: center;           
-    		margin-bottom: 30px;
-    		gap: 20px;
+        
+        .header {
+    			display: flex;
+    			justify-content: space-between; 
+    			align-items: center;           
+    			margin-bottom: 30px;
+    			gap: 20px;
 		}
 
 		.button-group-left {
-    		display: flex;
-    		gap: 15px;
+    			display: flex;
+    			gap: 15px;
 		}
 
         .icon-button {
@@ -193,11 +195,11 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Ingredient Name</th>
-                                <th>Unit</th>
-                                <th>Unit Price</th>
-                                <th>Required Quantity</th>
-                                <th>Total Cost</th>
+                                <th>INGREDIENT</th>
+                                <th>UNIT</th>
+                                <th>UNIT PRICE</th>
+                                <th>REQUIRED QUANTITY</th>
+                                <th>TOTAL COST</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -209,7 +211,7 @@
                                     <td><%= ingredient.getUnit() %></td>
                                     <td>$<%= ingredient.getUnitPrice() %></td>
                                     <td><%= ingredient.getRequiredQuantity() %></td>
-                                    <td>$<%= ingredient.getTotalCost() %></td>
+                                    <td>$<%= String.format("%.2f", ingredient.getTotalCost()) %></td>
                                 </tr>
                             <%
                                 }
@@ -218,7 +220,7 @@
                     </table>
                 </div>
                 <div class="total-value-bar">
-                    TOTAL RECIPE COST: $<%= totalCost != null ? totalCost : 0 %>
+                    TOTAL RECIPE COST: $<%= totalCost != null ? String.format("%.2f", totalCost) : 0.00 %>
                 </div>
             <%
                 }

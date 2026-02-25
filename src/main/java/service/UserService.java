@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import model.User;
 import java.util.ArrayList;
+import model.BakeryItem;
 
 public class UserService {
 
@@ -37,24 +38,28 @@ public class UserService {
             return "Username already exists";
         }
 
-        boolean inserted = userDAO.insertUser(name, username, password);
+        int generatedId = userDAO.insertUserAndReturnId(name, username, password);
 
-        if (inserted) {
-            usernameSet.add(username); 
-            User newUser = new User(userDAO.getLastInsertedId(), name, username, password, 100.0);
+        if (generatedId > 0) {
+            User newUser = new User(generatedId, name, username, password, 100.0);
+
+            usernameSet.add(username);
             loginMap.put(username, newUser);
 
             return "Signup successful";
-        } else {
-            return "Signup failed";
         }
-    }
 
+        return "Signup failed";
+    }
     
     public User login(String username, String password) {
         User user = loginMap.get(username);
 
         if (user != null && user.getPassword().equals(password)) {
+        	 	 OrderQueueService orderQueueService = new OrderQueueService();
+             BakeryItemService bakeryItemService = new BakeryItemService();
+             ArrayList<BakeryItem> bakeryItems = bakeryItemService.getAllBakeryItems();
+             orderQueueService.fillQueueForUser(user.getUserId(), bakeryItems, 5, 15);
             return user; 
         }
 
@@ -81,7 +86,7 @@ public class UserService {
     
     public String updateProfile(String username, String newName, String newPassword, String confirmPassword) {
 
-        User user = loginMap.get(username); 
+        User user = loginMap.get(username);
 
         if (!newPassword.equals(confirmPassword)) {
             return "Password and confirm password do not match";
@@ -99,6 +104,15 @@ public class UserService {
             return "Profile update failed";
         }
     }
-
-
+    
+    public ArrayList<User> getAllUsers() {
+        return new ArrayList<>(loginMap.values());
+    }
+    
+    public void addRevenue(User user, double amount) {
+        double newRevenue = user.getRevenue() + amount;
+        user.setRevenue(newRevenue);
+        userDAO.updateRevenue(user.getUserId(), newRevenue);
+    }
+    
 }

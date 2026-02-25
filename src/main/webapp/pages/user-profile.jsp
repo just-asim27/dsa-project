@@ -1,5 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
+<%@ page import="model.User" %>
+<%
+    User user = (User) session.getAttribute("user");
+    if (user == null) {
+        response.sendRedirect(request.getContextPath() + "/pages/login.jsp");
+        return;
+    }
+%>    
 <!DOCTYPE html>
 <html>
 <head>
@@ -211,25 +219,24 @@
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                 </svg>
             </div>
-            <div class="username-display">@${sessionScope.user.username}</div>
+            <div class="username-display"><%="@" + user.getUsername() %></div>
         </div>
         <div class="profile-info">
             <h1 class="profile-title">User Profile</h1>
 
             <div class="info-item">
                 <span class="info-label">Name:</span>
-                <span class="info-value">${sessionScope.user.name}</span>
+                <span class="info-value"><%= user.getName() %></span>
             </div>
 
             <div class="info-item">
                 <span class="info-label">Password:</span>
                 <span class="info-value">
                     <%
-                        model.User u = (model.User) session.getAttribute("user");
                         String maskedPassword = "";
 
-                        if (u != null && u.getPassword() != null) {
-                            maskedPassword = u.getPassword().replaceAll(".", "*");
+                        if (user != null && user.getPassword() != null) {
+                            maskedPassword = user.getPassword().replaceAll(".", "*");
                         }
                     %>
                     <%= maskedPassword %>
@@ -238,7 +245,7 @@
 
             <div class="info-item">
                 <span class="info-label">Revenue:</span>
-                <span class="info-value">$${sessionScope.user.revenue}</span>
+                <span class="info-value">$<%=String.format("%.2f", user.getRevenue()) %></span>
             </div>
 
             <div class="button-group">

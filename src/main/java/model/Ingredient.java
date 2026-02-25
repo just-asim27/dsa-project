@@ -41,11 +41,5 @@ public class Ingredient {
     public void setUnitPrice(double unitPrice) {
         this.unitPrice = unitPrice;
     }
-
-	@Override
-	public String toString() {
-		return "Ingredient [ingredientId=" + ingredientId + ", name=" + name + ", unit=" + unit + ", unitPrice="
-				+ unitPrice + "]";
-	}
     
 }    

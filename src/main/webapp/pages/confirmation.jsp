@@ -64,21 +64,30 @@
         }
 
         .error-container {
-            position: absolute;
-            top: 30px;
-            right: 30px;
-            width: 280px;
-            padding: 15px 20px;
-            background-color: #F5DEB3;
-            border: 3px solid #D2691E;
-            border-radius: 15px;
-            display: none;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
+    			position: absolute;
+    			top: 30px;
+    			right: 30px;
+    			width: 280px;
+    			padding: 15px 20px;
+    			background-color: #F5DEB3;
+    			border: 3px solid #D2691E;
+    			border-radius: 15px;
+    			box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 
-        .error-container.show {
-            display: block;
-        }
+    			opacity: 0;
+    			transform: translateY(-6px);
+    			pointer-events: none;
+
+    			transition:
+        			opacity 0.12s ease-out,
+        			transform 0.12s ease-out;
+		}
+
+		.error-container.show {
+    			opacity: 1;
+    			transform: translateY(0);
+    			pointer-events: auto;
+		}
 
         .error-header {
             display: flex;
@@ -229,5 +238,15 @@
             <button type="submit" class="confirm-button">Confirm</button>
         </form>
     </div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const errorBox = document.querySelector(".error-container.show");
+    if (!errorBox) return;
+
+    setTimeout(() => {
+        errorBox.classList.remove("show");
+    }, 1200);
+});
+</script> 
 </body>
 </html>

@@ -130,4 +130,19 @@ public class InventoryDAO {
 
         return inventoryList;
     }
+    
+    public void deleteInventoryByUser(int userId) {
+        String sql = "DELETE FROM inventories WHERE user_id = ?";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, userId);
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
 }
