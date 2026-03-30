@@ -55,29 +55,28 @@ Players must manage their revenue, purchase ingredients, bake items according to
 3. Configure your database connection in `src/main/java/util/DBConnection.java`.
 4. Right-click the project → **Run As** → **Run on Server**.
 5. Select your Tomcat server and click **Finish**.
-6. Access the application at `http://localhost:8080/dsa-project`.
 
 ---
 
 ## 📂 Repository Structure
 
 ```
-dsa-project/
+bake-and-sell-tycoon/
 ├── src/
 │   └── main/
 │       ├── java/
-│       │   ├── controller/      [Servlets handling user requests]
-│       │   ├── dao/             [Database Access Objects]
-│       │   ├── model/           [POJOs: User, Order, Ingredient, etc.]
-│       │   ├── service/         [Business logic & Queue implementations]
-│       │   └── util/            [DB connection & Queue processors]
+│       │   ├── controller/                 [Servlets handling user requests]
+│       │   ├── dao/                        [Database Access Objects]
+│       │   ├── model/                      [POJOs: User, Order, Ingredient, etc.]
+│       │   ├── service/                    [Business logic & Queue implementations]
+│       │   └── util/                       [DB connection & Queue processors]
 │       └── webapp/
-│           ├── pages/           [JSP files for UI]
-│           ├── images/          [Project assets]
-│           └── index.jsp        [Landing page]
-├── schema.sql                   [Database schema and seed data]
-├── .project / .classpath        [Eclipse configuration files]
-└── README.md                    [Project documentation]
+│           ├── pages/                      [JSP files for UI]
+│           ├── images/                     [Project assets]
+│           └── index.jsp                   [Landing page]
+├── schema.sql                              [Database schema and seed data]
+├── .project / .classpath / .settings       [Eclipse configuration files and folder]
+└── README.md                               [Project documentation]
 ```
 
 ---
@@ -89,7 +88,6 @@ This project is provided publicly **for portfolio and demonstration purposes onl
 If you’d like to request permission, please contact me at: [hafizmuhammadasimofficial@gmail.com](mailto:hafizmuhammadasimofficial@gmail.com)
 
 ---
-
 ## 👤 Author
 
 **Asim**
